@@ -1,0 +1,17 @@
+{
+    "name": "food-order-mvc",
+    "version": "1.0.0",
+    "description": "Simple MVC app with Express and Pug",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "nodemon app.js"
+    },
+    "dependencies": {
+        "express": "^4.19.0",
+        "pug": "^3.0.3"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.0"
+    }
+}

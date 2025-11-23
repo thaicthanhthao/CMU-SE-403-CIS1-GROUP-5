@@ -1,0 +1,31 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{title} | Food Ordering System
+    link(rel="stylesheet", href="/css/main.css")
+  body
+    header.navbar
+      .container
+        a.logo(href="/") 🍱 FoodOrder
+        nav.nav-links
+          ul
+            li: a(href="/") Home
+            li: a(href="/menu") Menu
+            li: a(href="/cart") Cart
+            li: a(href="/auth/login") Login
+            li: a(href="/auth/register") Register
+
+    main.page-wrapper
+      if flash && flash.type && flash.message
+        .flash(class=`flash--${flash.type}`)
+          span= flash.message
+
+      block content
+
+    footer.footer
+      .container
+        p © #{new Date().getFullYear()} FoodOrder – A Happy Ordering Journey
+    script(src="/js/auth.js")
+    block scripts

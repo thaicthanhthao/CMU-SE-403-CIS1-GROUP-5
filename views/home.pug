@@ -1,0 +1,56 @@
+//- views/home.pug
+extends layout
+
+block content
+  .hero
+    .container.hero-inner
+      .hero-text
+        h1 Order delicious food online
+        p Easily browse the menu, add to cart and track your order in real time.
+        .hero-actions
+          a.btn.btn-primary(href="/menu") View Menu
+          a.btn.btn-outline(href="/auth/register") Get Started
+      .hero-illustration
+        //- Placeholder, anh có thể thay bằng img
+        .hero-card
+          span.hero-label Fast & Hot
+          h2 20+ Restaurants
+          p Under 30 minutes delivery in the city.
+
+  .section
+  .container
+    h2.section-title Popular Categories
+    .category-grid
+      a.category-card(href="/menu?category=Pizza")
+        h3 Pizza
+        p Hot & cheesy pizza.
+      a.category-card(href="/menu?category=Burger")
+        h3 Burger
+        p Juicy burgers with fries.
+      a.category-card(href="/menu?category=Drinks")
+        h3 Drinks
+        p Fresh juices & coffee.
+      a.category-card(href="/menu?category=Desserts")
+        h3 Desserts
+        p Cakes & ice cream.
+
+
+  .section
+  .container
+    h2.section-title How it works
+    .steps
+      a.step(href="/menu")
+        span.step-number 1
+        h3 Browse menu
+        p Explore dishes and add to cart.
+      a.step(href="/cart")
+        span.step-number 2
+        h3 Checkout & pay
+        p Secure online payment via gateway.
+      a.step(href="/orders")
+        span.step-number 3
+        h3 Track order
+        p Follow the order status in real time.
+
+block scripts
+  //- Nếu home cần JS riêng thì thêm ở đây

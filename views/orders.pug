@@ -1,0 +1,66 @@
+//- views/orders.pug
+extends layout
+
+block content
+  .section
+    .container
+      h1.section-title Track your orders
+
+      if !orders || orders.length === 0
+        p You have no orders yet.
+      else
+        .orders-layout
+          //- Danh sách đơn bên trái
+          .orders-list
+            each order in orders
+              - const isActive = selectedOrder && selectedOrder.id === order.id;
+              a.order-card(
+                href=`/orders/${order.id}`
+                class=isActive ? 'order-card order-card--active' : 'order-card'
+              )
+                .order-card__header
+                  span Order ##{order.id}
+                  span.order-card__status= order.status
+                .order-card__meta
+                  span= order.createdAt
+                  span.order-card__total $#{order.total.toFixed(2)}
+
+          //- Chi tiết + timeline bên phải
+          if selectedOrder
+            .order-detail
+              h2.order-detail__title Order ##{selectedOrder.id}
+              p.order-detail__subtitle #{selectedOrder.createdAt}
+
+              h3.order-detail__section Status timeline
+              ul.order-timeline
+                each step in selectedOrder.timeline
+                  li.order-timeline__item(class=step.done ? 'order-timeline__item--done' : '')
+                    .order-timeline__dot
+                    .order-timeline__content
+                      span.order-timeline__label= step.label
+                      if step.time
+                        span.order-timeline__time= step.time
+
+              h3.order-detail__section Items
+              table.order-items
+                thead
+                  tr
+                    th Item
+                    th Qty
+                    th Price
+                    th Total
+                tbody
+                  each item in selectedOrder.items
+                    tr
+                      td= item.name
+                      td= item.quantity
+                      td $#{item.price.toFixed(2)}
+                      td $#{(item.price * item.quantity).toFixed(2)}
+
+              .order-detail__summary
+                span Total:
+                span.order-detail__summary-total $#{selectedOrder.total.toFixed(2)}
+
+              .order-detail__actions
+                a.btn.btn-primary(href=`/orders/${selectedOrder.id}/reorder`)
+                  Reorder Reoder this order

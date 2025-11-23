@@ -1,0 +1,62 @@
+//- views/checkout.pug
+extends layout
+
+block content
+  .section
+    .container
+      h1.section-title Checkout
+
+      if !items || items.length === 0
+        p Your cart is empty.
+        a.btn.btn-primary(href="/menu") Browse menu
+      else
+        .checkout-layout
+          //- Bên trái: form thông tin
+          .checkout-form
+            h2 Checkout details
+            form(method="POST", action="/checkout")
+              .form-group
+                label(for="fullName") Full name
+                input#fullName(type="text", name="fullName", required, placeholder="Your full name")
+
+              .form-group
+                label(for="phone") Phone number
+                input#phone(type="tel", name="phone", required, placeholder="+84 ...")
+
+              .form-group
+                label(for="email") Email
+                input#email(type="email", name="email", required, placeholder="you@example.com")
+
+              .form-group
+                label(for="address") Delivery address
+                textarea#address(name="address", rows="3", required, placeholder="Street, city, ...")
+
+              .form-group
+                label Payment method
+                .radio-group
+                  label.radio
+                    input(type="radio", name="paymentMethod", value="cod", checked)
+                    span Cash on delivery (COD)
+                  label.radio
+                    input(type="radio", name="paymentMethod", value="card")
+                    span Credit / Debit card (mock)
+
+              button.btn.btn-primary.btn-place-order(type="submit") Place order
+
+          //- Bên phải: tóm tắt đơn hàng
+          .checkout-summary
+            h2 Order summary
+            ul.checkout-items
+              each item in items
+                li.checkout-item
+                  .checkout-item__info
+                    span.checkout-item__name= item.name
+                    span.checkout-item__qty x#{item.quantity}
+                  span.checkout-item__total $#{(item.price * item.quantity).toFixed(2)}
+
+            .checkout-summary__row
+              span Subtotal
+              span $#{subtotal.toFixed(2)}
+
+            .checkout-summary__row.checkout-summary__row--note
+              small Taxes and delivery will be calculated at checkout (demo).

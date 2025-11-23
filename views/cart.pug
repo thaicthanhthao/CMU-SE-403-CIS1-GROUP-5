@@ -1,0 +1,47 @@
+//- views/cart.pug
+extends layout
+
+block content
+  .section
+    .container
+      h1.section-title Your Cart
+
+      if !items || items.length === 0
+        p Your cart is empty.
+      else
+        .cart-layout
+          .cart-items
+            each item in items
+              .cart-item(data-id=item.id)
+                .cart-item__info
+                  h3.cart-item__name= item.name
+                  p.cart-item__price $#{item.price.toFixed(2)}
+
+                .cart-item__controls
+                  .cart-qty
+                    button.cart-qty__btn.cart-qty__btn--minus(type="button") −
+                    input.cart-qty__input(
+                      type="number",
+                      value=item.quantity,
+                      min="1"
+                    )
+                    button.cart-qty__btn.cart-qty__btn--plus(type="button") +
+                  button.cart-remove(type="button") Remove
+
+                .cart-item__total
+                  span Item total:
+                  span.cart-item__total-value $#{(item.price * item.quantity).toFixed(2)}
+
+          .cart-summary
+            h2 Cart Summary
+            .cart-summary__row
+              span Subtotal
+              span#cartSubtotal $#{subtotal.toFixed(2)}
+
+            .cart-summary__row.cart-summary__row--note
+              small Taxes and delivery are calculated at checkout.
+
+            button.btn.btn-primary.btn-checkout(type="button") Proceed to checkout
+
+block scripts
+  script(src="/js/cart.js")

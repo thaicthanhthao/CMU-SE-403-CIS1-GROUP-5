@@ -1,0 +1,26 @@
+//- views/order-success.pug
+extends layout
+
+block content
+  .section
+    .container
+      .order-success
+        h1.section-title Thank you for your order! 🎉
+
+        p.order-success__text
+          | Your order 
+          strong #{orderId}
+          |  has been placed successfully.
+
+        .order-success__card
+          p
+            | Estimated total:&nbsp;
+            strong $#{total}
+          p
+            | You can track your order status in&nbsp;
+            a(href="/orders") Track orders
+            |  page.
+
+        .order-success__actions
+          a.btn.btn-primary(href="/orders") View my orders
+          a.btn.btn-secondary(href="/menu") Continue ordering

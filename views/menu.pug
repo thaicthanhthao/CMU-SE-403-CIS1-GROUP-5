@@ -1,0 +1,43 @@
+//- views/menu.pug
+extends layout
+
+block content
+  .section
+    .container
+      h1.section-title Our Menu
+
+      //- Thanh filter category
+      form.filter-bar(method="get", action="/menu")
+        label(for="category") Category:
+        select#category(name="category", onchange="this.form.submit()")
+          each cat in categories
+            if cat === currentCategory
+              option(value=cat selected)= cat
+            else
+              option(value=cat)= cat
+
+      //- Grid món ăn
+      .menu-grid
+        if items.length === 0
+          p No items found for this category.
+        else
+          each item in items
+            .menu-card
+              if item.imageUrl
+                img.menu-card__image(src=item.imageUrl, alt=item.name)
+              .menu-card__body
+                h3.menu-card__title= item.name
+                p.menu-card__category= item.category
+                if item.description
+                  p.menu-card__desc= item.description
+              .menu-card__footer
+                span.menu-card__price $#{item.price.toFixed(2)}
+                button.btn.btn-primary.menu-add-btn(
+                  type="button",
+                  data-id=item.id,
+                  data-name=item.name,
+                  data-price=item.price
+                ) Add to cart
+
+block scripts
+  script(src="/js/menu.js")

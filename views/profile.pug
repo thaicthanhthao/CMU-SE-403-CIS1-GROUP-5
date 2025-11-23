@@ -1,0 +1,51 @@
+//- views/profile.pug
+extends layout
+
+block content
+  .section
+    .container
+      h1.section-title My profile
+
+      .profile-layout
+        .profile-main
+          .profile-card
+            h2 Profile information
+            dl.profile-info
+              dt Full name
+              dd= user.name
+              dt Email
+              dd= user.email
+              dt Phone
+              dd= user.phone
+              dt Default address
+              dd= user.address
+
+          .profile-card
+            h2 Account settings
+            ul.profile-actions
+              li
+                a(href="/orders") View order history
+              li
+                a(href="/menu") Browse menu
+              li
+                a(href="/cart") Go to cart
+
+        .profile-side
+          .profile-card
+            h2 Activity
+            p Joined on #{user.joinedAt}
+            p
+              | Total orders:&nbsp;
+              strong #{user.totalOrders}
+            p
+              | Total spent (mock):&nbsp;
+              strong $#{user.totalSpent.toFixed(2)}
+
+          .profile-card
+            h2 Favorite categories
+            if user.favoriteCategories && user.favoriteCategories.length
+              ul.profile-tags
+                each cat in user.favoriteCategories
+                  li= cat
+            else
+              p No data yet.
